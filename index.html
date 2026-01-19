@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hadiah Spesial</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(#cce7ff, #e6f2ff);
+    text-align: center;
+    overflow: hidden;
+}
+
+.container {
+    padding: 40px 20px;
+}
+
+h1 {
+    color: #1e90ff;
+    font-size: 32px;
+}
+
+p {
+    font-size: 18px;
+    color: #003366;
+    white-space: pre-line;
+}
+
+button {
+    background: #1e90ff;
+    color: white;
+    border: none;
+    padding: 14px 26px;
+    border-radius: 14px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.hidden {
+    display: none;
+}
+
+#countdown {
+    font-size: 60px;
+    color: #1e90ff;
+}
+
+.gift {
+    font-size: 90px;
+}
+
+img {
+    width: 180px;
+    border-radius: 20px;
+    margin: 20px 0;
+}
+
+.confetti {
+    position: fixed;
+    top: -10px;
+    font-size: 20px;
+    animation: jatuh 4s linear infinite;
+}
+
+.heart, .star {
+    position: fixed;
+    bottom: -20px;
+    animation: naik 6s linear infinite;
+}
+
+@keyframes naik {
+    to {
+        transform: translateY(-120vh);
+        opacity: 0;
+    }
+}
+
+@keyframes jatuh {
+    to {
+        transform: translateY(120vh);
+        opacity: 0;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<audio id="music" loop>
+<source src="musik.mp3" type="audio/mpeg">
+</audio>
+
+<div class="container">
+
+<h1 id="judul">Hai</h1>
+
+<p id="awal">
+Aku punya hadiah digital kecil buat kamu.
+</p>
+
+<button id="btn" onclick="mulai()">Buka Hadiah</button>
+
+<div id="countdown" class="hidden">3</div>
+
+<div id="giftBox" class="hidden">
+<div class="gift">🎁</div>
+</div>
+
+<img id="foto" src="maiya.jpeg" class="hidden">
+
+<p id="akhir" class="hidden">
+Semoga kamu selalu sehat.
+Semoga hari kamu penuh senyum.
+Semoga semua hal baik datang ke kamu.
+Jangan makan es krim terus
+Jangan makan mie terus
+Awas kau!!!
+
+Dari kakakmu tersayang,
+Incy<3
+</p>
+
+</div>
+
+<script>
+const nama = "Maiya";
+document.getElementById("judul").innerText = "Hai " + nama;
+
+function mulai() {
+    if (navigator.vibrate) {
+        navigator.vibrate(200);
+    }
+
+    document.getElementById("btn").classList.add("hidden");
+    document.getElementById("awal").classList.add("hidden");
+
+    let angka = 3;
+    const cd = document.getElementById("countdown");
+    cd.classList.remove("hidden");
+    cd.innerText = angka;
+
+    const timer = setInterval(() => {
+        angka--;
+        if (angka > 0) {
+            cd.innerText = angka;
+        } else {
+            clearInterval(timer);
+            cd.classList.add("hidden");
+            buka();
+        }
+    }, 1000);
+}
+
+function buka() {
+    document.getElementById("giftBox").classList.remove("hidden");
+    document.getElementById("music").play();
+
+    setTimeout(() => {
+        document.querySelector(".gift").innerText = "💙";
+        document.getElementById("foto").classList.remove("hidden");
+        document.getElementById("akhir").classList.remove("hidden");
+        animasi();
+    }, 1500);
+}
+
+function animasi() {
+    setInterval(() => {
+        const c = document.createElement("div");
+        c.className = "confetti";
+        c.innerText = "🎉";
+        c.style.left = Math.random() * 100 + "vw";
+        document.body.appendChild(c);
+        setTimeout(() => c.remove(), 4000);
+    }, 200);
+
+    setInterval(() => {
+        const h = document.createElement("div");
+        h.className = "heart";
+        h.innerText = "💙";
+        h.style.left = Math.random() * 100 + "vw";
+        document.body.appendChild(h);
+        setTimeout(() => h.remove(), 6000);
+    }, 300);
+
+    setInterval(() => {
+        const s = document.createElement("div");
+        s.className = "star";
+        s.innerText = "✨";
+        s.style.left = Math.random() * 100 + "vw";
+        document.body.appendChild(s);
+        setTimeout(() => s.remove(), 6000);
+    }, 500);
+}
+</script>
+
+</body>
+</html>
